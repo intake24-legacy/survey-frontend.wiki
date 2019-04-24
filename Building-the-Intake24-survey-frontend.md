@@ -1,8 +1,12 @@
-# Building the Intake24 survey web client
+# Building the Intake24 survey frontend
 
-This section describes the steps required to build the Intake24 web client from the source code using command-line tools.
+The Intake24 survey frontend consists of three parts: 
 
-This sections assumes that you are comfortable using the command line interface in your OS of choice.
+- The client-side application that collects the dietary information from respondents (the "_survey client_")
+- The client-side application that generates and presents dietary feedback to respondents (the "_feedback client_")
+- The server-side application that serves the HTML web pages and JavaScript code for both client-side applications (the "_survey server_")
+
+This document assumes that you are comfortable using the command line interface in your OS of choice.
 
 **REWRITE**
 
@@ -11,7 +15,13 @@ This sections assumes that you are comfortable using the command line interface 
 
 ## Prerequisites
 
-The survey web client is built using [Google Web Toolkit](http://www.gwtproject.org/). GWT is based on JVM and requires a working Java Development Kit (JDK). There are no specific OS requirements and the project can be built on Linux, Windows and macOS.
+The survey client is a single page application built using [Google Web Toolkit](http://www.gwtproject.org/). GWT is based on JVM and requires a working Java Development Kit (JDK) to produce and package the client-side JavaScript code.
+
+The feedback client is a single page application build using [Angular.js](https://angular.io/). The feedback client requires [Node.js](https://nodejs.org/en/) and [npm](https://www.npmjs.com/) to produce and package the client-side JavaScript code.
+
+The survey web server is a web application based on [Play Framework](https://www.playframework.com/) which is also based on JVM.
+
+There are no specific OS requirements and the project can be built on Linux, Windows and macOS.
 
 ## Configuring a Java Runtime Environment
 
@@ -57,25 +67,21 @@ In Windows these tools may have to be added manually to the PATH environment var
 
 ## Creating a local copy of the source code and data files
 
-Using the `git clone` command, create local copies of the Intake24 source code tree and data files:
+Using the `git clone` command, create a local copy of the Intake24 source code:
 
-    git clone {path to source code repository}
-    git clone {path to data files repository}
-  
-if using local file system, or
+    git clone https://github.com/intake24/survey-frontend.git
 
-    git clone ssh://{username}@{hostname}/{path to source code repository}
-    git clone ssh://{username}@{hostname}/{path to data files repository}
-  
-if using a remote host over ssh.
+Or, if you have Github user account,
 
-===== Building using Maven =====
+    git clone git@github.com:intake24/survey-frontend.git
 
-Intake24 uses [[http://maven.apache.org/|Apache Maven]], an automated dependency management and build tool that makes the building process very straightforward.
+## Building the web client using Maven
+
+Intake24 uses [Apache Maven](http://maven.apache.org/), an automated dependency management and build tool that makes the building process very straightforward.
 
 Using the command line, change to the Intake24 source root directory. Then run the following command:
 
-  mvn clean package
+  mvn clean install -DskipTests
   
 During the first build Maven will automatically download all required dependencies ([[http://www.scala-lang.org/|Scala language]] compiler, [[http://www.gwtproject.org/|GWT]] Java-to-JavaScript compiler, etc). Because of these downloads the first build could take a significant amount of time (depending on your Internet connection speed). However, once the dependencies have been cached by Maven on your local machine, the following builds will be much faster.
 
