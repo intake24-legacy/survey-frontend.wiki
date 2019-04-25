@@ -1,1 +1,2 @@
-TBD
+* Survey scheme
+* Rules / priorities
