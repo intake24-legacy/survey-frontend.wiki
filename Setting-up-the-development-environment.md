@@ -1,5 +1,17 @@
+## The back-end infrastructure
+
 In order to run and test the survey client locally a working installation of the back-end infrastructure is required. That includes the database and the Intake24 API server.
 
 Please refer to the [deployment instructions](https://github.com/intake24/deployment) to set up the Intake24 back-end. Although it can be installed on Windows and macOS it is highly recommended to use an Ubuntu Linux VM for development because the back-end software is not usually tested in any other environment.
 
-Follow the instructions in the [example Intake24 instance configuration](https://github.com/intake24/deployment/blob/master/instances/example) up to section 7.
+Follow the instructions in the [example Intake24 instance configuration](https://github.com/intake24/deployment/blob/master/instances/example) up to and including section 5.
+
+## GWT development mode
+
+The primary development mode for GWT applications is called the [super dev mode](http://www.gwtproject.org/articles/superdevmode.html). In this mode, GWT maintains a code server in the background that recompiles the Java source files to JavaScript on demand and serves them to the browser.
+
+The easiest way to start the GWT code server is by using the [Maven GWT plugin](https://gwt-maven-plugin.github.io/gwt-maven-plugin/). Run the following commands from the repository root directory:
+
+    cd SurveyClient
+    mvn gwt:run-codeserver -Dgwt.style="PRETTY"
+
