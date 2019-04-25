@@ -6,6 +6,21 @@ Please refer to the [deployment instructions](https://github.com/intake24/deploy
 
 Follow the instructions in the [example Intake24 instance configuration](https://github.com/intake24/deployment/blob/master/instances/example) up to and including section 5.
 
+## Running the Intake24 survey server
+
+To run the Intake24 survey server and access the system locally, first edit `SurveyServer/conf/application.conf` and set the API URLs to the appropriate 
+
+
+sbt "-Dhttp.address=192.168.56.1" "run 9000"
+simply run the following command from the root directory of the repository:
+
+    cd SurveyServer
+    sbt "-Dhttp.address=192.168.56.1" "run 9000"
+
+where the `http.address` system property is the IP address to bind to (this is important if you're using e.g. a VM host to guest network for development), and the argument after run (`9000`) is the port number.
+
+Provided that the back-end services have been configured properly
+
 ## GWT development mode
 
 The primary development mode for GWT applications is called the [super dev mode](http://www.gwtproject.org/articles/superdevmode.html). In this mode, GWT maintains a code server in the background that recompiles the Java source files to JavaScript on demand and serves them to the browser.
