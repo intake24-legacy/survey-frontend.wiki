@@ -13,3 +13,9 @@ Most of the Intake24 survey client is written in Java that is compiled to JavaSc
 [Google Web Toolkit home page](http://www.gwtproject.org/)
 
 The core of GWT is a Java-to-JavaScript compiler. GWT is most of Intake24 survey client code that runs in the browser.
+
+Intake24 does not use any of GWT's client-server communication features. Instead, the communication is implemented using [Resty GWT](https://resty-gwt.github.io/) which generates JSON codecs and Java JSON API clients from plain Java classes and annotations.
+
+# Getting started 
+
+[SurveyEntryPoint.java](https://github.com/intake24/survey-frontend/blob/master/SurveyClient/src/main/java/uk/ac/ncl/openlab/intake24/client/SurveyEntryPoint.java)
