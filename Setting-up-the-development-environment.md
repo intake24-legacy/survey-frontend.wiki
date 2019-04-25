@@ -15,3 +15,12 @@ The easiest way to start the GWT code server is by using the [Maven GWT plugin](
     cd SurveyClient
     mvn gwt:run-codeserver -Dgwt.style="PRETTY"
 
+The `-Dgwt.style="PRETTY"` argument is not required but can help in debugging by maintaining original Java class and method names.
+
+If the GWT server starts succesfuly, it will print its local address, e.g.:
+
+    [INFO] The code server is ready at http://127.0.0.1:9876/
+
+This address can be accessed with a web browser to copy the development mode "bookmarklets" which allow quick reloading of the Java code.
+
+Please refer to the [GWT dev mode documentation](http://www.gwtproject.org/articles/superdevmode.html) for advanced options.
