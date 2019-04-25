@@ -1,4 +1,4 @@
-Before making changes to the source code please read the [building the Intake24 survey frontend](Building-the-Intake24-survey-frontend) page to make sure that the necessary dependencies have been installed and that the unmodified build works on your machine.
+Before making changes to the source code please read the [building the Intake24 survey frontend](Building-the-Intake24-survey-frontend) page to make sure that the necessary dependencies have been installed and that the unmodified code compiles and works on your machine.
 
 # Source code overview
 
