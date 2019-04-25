@@ -1,5 +1,3 @@
-# Building the Intake24 survey frontend
-
 The Intake24 survey frontend consists of three parts: 
 
 - The client-side application that collects the dietary information from respondents (the "_survey client_")
