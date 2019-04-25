@@ -8,6 +8,8 @@ This document assumes that you are comfortable using the command line interface 
 
 The aim of this document is to make sure all dependencies are installed and all necessary build tools are configured and working.
 
+See the [survey client programming guide](Survey-client-programming-guide) if you'd like to make changes to the code.
+
 ## Prerequisites
 
 The survey client is a single page web application built using [Google Web Toolkit](http://www.gwtproject.org/). GWT is based on JVM and requires a working Java Development Kit (JDK) to produce and package the client-side JavaScript code.
@@ -134,4 +136,3 @@ If you're building on Windows, run
 Using the command line, change to the `survey-frontend/SurveyServer` directory. Then run the following command:
 
     sbt debian:packageBin
-
