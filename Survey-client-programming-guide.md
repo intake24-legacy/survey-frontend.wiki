@@ -12,4 +12,4 @@ Most of the Intake24 survey client is written in Java that is compiled to JavaSc
 
 [Google Web Toolkit home page](http://www.gwtproject.org/)
 
-The core of GWT is a Java-to-JavaScript compiler. GWT is used for all Intake24 client-side code that runs in the browser, and to handle most of the communication between client and server via [[http://www.gwtproject.org/doc/latest/tutorial/RPC.html|GWT RPC]].
+The core of GWT is a Java-to-JavaScript compiler. GWT is most of Intake24 survey client code that runs in the browser.
