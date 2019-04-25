@@ -6,10 +6,7 @@ The Intake24 survey frontend consists of three parts:
 
 This document assumes that you are comfortable using the command line interface in your OS of choice.
 
-**REWRITE**
-
-> If you need to get a development environment running to make changes to the code and run it in debug mode, please refer to [[setting_up_eclipse|Setting up Intake24 in Eclipse IDE]].
-> For deployment instructions please refer to [[running|Deploying Intake24]].
+The aim of this document is to make sure all dependencies are installed and all necessary build tools are configured and working.
 
 ## Prerequisites
 
@@ -54,15 +51,17 @@ If you are running a Linux-based OS, please refer to [OpenJDK installation instr
 The following tools are required to get the source code and build Intake24:
 
   * [Git version control system](http://git-scm.com/)
-  * [Apache Maven build system](http://maven.apache.org/)
+  * [Apache Maven build tool](http://maven.apache.org/)
   * [Node.js runtime](https://nodejs.org/en/)
   * [npm package manager](https://www.npmjs.com/)
+  * [SBT build tool](https://www.scala-sbt.org/)
 
 Please refer to the web pages of those tools for installation instructions. Make sure that the following commands work in your command line interface before proceeding:
 
     git --version 
     mvn -version
     npm -version
+    sbt about
 
 In Windows these tools may have to be added manually to the PATH environment variable.
 
@@ -86,10 +85,53 @@ Using the command line, change to the Intake24 source root directory. Then run t
 
 or, to speed up the process:
 
-    mvn clean install -DskipTests 
+    mvn clean install -DskipTests
 
 **Note: many tests are currently out of date and the `skipTests` option is recommended.**
 
 During the first build Maven will automatically download all required dependencies. Because of these downloads the first build could take a significant amount of time (depending on your Internet connection speed). However, once the dependencies have been cached by Maven on your local machine, the following builds will be much faster.
 
 The `install` goal will build, package and copy the survey client code into the local Maven repository. This is required to package the client code and webpages into the survey server application.
+
+## Building the survey client using Maven
+
+Intake24 uses [Apache Maven](http://maven.apache.org/), an automated dependency management and build tool that makes the building process very straightforward.
+
+Using the command line, change to the `survey-frontend` repository's root directory. Then run the following command:
+
+    mvn clean install
+
+or, to speed up the process:
+
+    mvn clean install -DskipTests
+
+**Note: many tests are currently out of date and the `skipTests` option is recommended.**
+
+During the first build Maven will automatically download all required dependencies. Because of these downloads the first build could take a significant amount of time (depending on your Internet connection speed). However, once the dependencies have been cached by Maven on your local machine, the following builds will be much faster.
+
+The `install` goal will build, package and copy the survey client code into the local Maven repository. This is required to package the client code and webpages into the survey server application.
+
+## Building the feedback client using npm
+
+Using the command line, change to the `survey-frontend/intake24feedback` directory. Then run the following command:
+
+    npm install
+
+This will install the JavaScript dependencies for the feedback module. 
+
+Copy `intake24feedback/src/animate-ts/animate-base.config.ts` to `intake24feedback/src/animate-ts/animate.config.ts`.
+
+If you're building on Linux or macOS, run
+
+    npm run buildForPlay 
+
+If you're building on Windows, run
+
+    npm run buildForPlayWin
+
+## Building the survey server using SBT
+
+Using the command line, change to the `survey-frontend/SurveyServer` directory. Then run the following command:
+
+    sbt debian:packageBin
+
