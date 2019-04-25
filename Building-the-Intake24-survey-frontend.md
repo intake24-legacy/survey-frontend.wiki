@@ -13,11 +13,11 @@ This document assumes that you are comfortable using the command line interface 
 
 ## Prerequisites
 
-The survey client is a single page application built using [Google Web Toolkit](http://www.gwtproject.org/). GWT is based on JVM and requires a working Java Development Kit (JDK) to produce and package the client-side JavaScript code.
+The survey client is a single page web application built using [Google Web Toolkit](http://www.gwtproject.org/). GWT is based on JVM and requires a working Java Development Kit (JDK) to produce and package the client-side JavaScript code.
 
-The feedback client is a single page application build using [Angular.js](https://angular.io/). The feedback client requires [Node.js](https://nodejs.org/en/) and [npm](https://www.npmjs.com/) to produce and package the client-side JavaScript code.
+The feedback client is a single page web application build using [Angular.js](https://angular.io/). The feedback client requires [Node.js](https://nodejs.org/en/) and [npm](https://www.npmjs.com/) to produce and package the client-side JavaScript code.
 
-The survey web server is a web application based on [Play Framework](https://www.playframework.com/) which is also based on JVM.
+The survey web server is a server-side application based on [Play Framework](https://www.playframework.com/) which is also based on JVM.
 
 There are no specific OS requirements and the project can be built on Linux, Windows and macOS.
 
