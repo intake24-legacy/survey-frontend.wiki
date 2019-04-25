@@ -55,11 +55,14 @@ The following tools are required to get the source code and build Intake24:
 
   * [Git version control system](http://git-scm.com/)
   * [Apache Maven build system](http://maven.apache.org/)
+  * [Node.js runtime](https://nodejs.org/en/)
+  * [npm package manager](https://www.npmjs.com/)
 
 Please refer to the web pages of those tools for installation instructions. Make sure that the following commands work in your command line interface before proceeding:
 
     git --version 
     mvn -version
+    npm -version
 
 In Windows these tools may have to be added manually to the PATH environment variable.
 
@@ -67,11 +70,11 @@ In Windows these tools may have to be added manually to the PATH environment var
 
 Using the `git clone` command, create a local copy of the Intake24 source code:
 
-    git clone https://github.com/intake24/survey-frontend.git
+    git clone --recurse-submodules https://github.com/intake24/survey-frontend.git
 
 Or, if you have Github user account,
 
-    git clone git@github.com:intake24/survey-frontend.git
+    git clone --recurse-submodules git@github.com:intake24/survey-frontend.git
 
 ## Building the web client using Maven
 
@@ -79,12 +82,14 @@ Intake24 uses [Apache Maven](http://maven.apache.org/), an automated dependency 
 
 Using the command line, change to the Intake24 source root directory. Then run the following command:
 
-  mvn clean install -DskipTests
-  
-During the first build Maven will automatically download all required dependencies ([[http://www.scala-lang.org/|Scala language]] compiler, [[http://www.gwtproject.org/|GWT]] Java-to-JavaScript compiler, etc). Because of these downloads the first build could take a significant amount of time (depending on your Internet connection speed). However, once the dependencies have been cached by Maven on your local machine, the following builds will be much faster.
+    mvn clean install
 
-When the build is complete, the deployment ready web-application can be found in 
+or, to speed up the process:
 
-  {Source root}/Webapp/target/webapp-{version id}
-  
-Please refer to [[running|Deploying Intake24]] for configuration and running instructions.
+    mvn clean install -DskipTests 
+
+**Note: many tests are currently out of date and the `skipTests` option is recommended.**
+
+During the first build Maven will automatically download all required dependencies. Because of these downloads the first build could take a significant amount of time (depending on your Internet connection speed). However, once the dependencies have been cached by Maven on your local machine, the following builds will be much faster.
+
+The `install` goal will build, package and copy the survey client code into the local Maven repository. This is required to package the client code and webpages into the survey server application.
