@@ -36,7 +36,7 @@ If the GWT server starts succesfuly, it will print its local address, e.g.:
 
     [INFO] The code server is ready at http://127.0.0.1:9876/
 
-This address can be accessed with a web browser to copy the development mode "bookmarklets" which allow quick reloading of the Java code.
+This address can be accessed with a web browser to copy the development mode bookmarklets (i.e. JavaScript programs that can be added as links to the favourites bar) which allow quick reloading of the Java code.
 
 The development workflow is as follows:
 
